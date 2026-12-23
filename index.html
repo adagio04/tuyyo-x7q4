@@ -16,16 +16,17 @@
   button{font:inherit;cursor:pointer;border:0}
 
   .azulejo{background-color:var(--crema);
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%231d4f91' stroke-width='1.6' opacity='.22'%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M40 4 C52 20 52 28 40 40 C28 28 28 20 40 4Z M40 76 C52 60 52 52 40 40 C28 52 28 60 40 76Z M4 40 C20 28 28 28 40 40 C28 52 20 52 4 40Z M76 40 C60 28 52 28 40 40 C52 52 60 52 76 40Z'/%3E%3Cpath d='M0 0 L12 0 L0 12Z M80 0 L68 0 L80 12Z M0 80 L12 80 L0 68Z M80 80 L68 80 L80 68Z' fill='%231d4f91'/%3E%3C/g%3E%3C/svg%3E")}
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%231d4f91' stroke-width='1.6' opacity='.13'%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M40 4 C52 20 52 28 40 40 C28 28 28 20 40 4Z M40 76 C52 60 52 52 40 40 C28 52 28 60 40 76Z M4 40 C20 28 28 28 40 40 C28 52 20 52 4 40Z M76 40 C60 28 52 28 40 40 C52 52 60 52 76 40Z'/%3E%3Cpath d='M0 0 L12 0 L0 12Z M80 0 L68 0 L80 12Z M0 80 L12 80 L0 68Z M80 80 L68 80 L80 68Z' fill='%231d4f91'/%3E%3C/g%3E%3C/svg%3E")}
 
   .stage{position:fixed;inset:0;display:grid;place-items:center;padding:32px 24px;text-align:center;opacity:0;pointer-events:none;transition:opacity 1s ease}
   .stage.on{opacity:1;pointer-events:auto}
   .stage>.box{max-width:480px;width:100%}
 
-  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--azul-2);margin-bottom:16px}
-  h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(32px,8.5vw,50px);line-height:1.1;color:var(--azul)}
+  .kicker{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--azul-2);margin-bottom:16px}
+  .panel{background:rgba(250,247,240,.96);border:1px solid #e3dccb;border-radius:26px;padding:36px 24px 30px;box-shadow:0 18px 50px rgba(11,42,91,.14)}
+  h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(32px,8.5vw,50px);line-height:1.1;color:var(--azul)}
   h1 em{font-style:italic}
-  .lead{margin-top:16px;font-size:16.5px;line-height:1.55;color:#3b4660}
+  .lead{margin-top:16px;font-size:16.5px;font-weight:500;line-height:1.55;color:#1f2b45}
 
   .btns{display:flex;flex-direction:column;gap:12px;margin-top:34px}
   .btn{padding:16px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s}
@@ -34,7 +35,7 @@
   .btn.ghost{background:transparent;color:var(--azul);border:1.5px solid var(--azul)}
 
   .pista{margin-top:22px;padding:18px;border-radius:16px;background:#fff;border:1px dashed var(--azul-2);
-    font-family:Fraunces,serif;font-style:italic;font-size:18px;color:var(--azul);line-height:1.45;display:none}
+    font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:18px;color:var(--azul);line-height:1.45;display:none;box-shadow:0 8px 24px rgba(11,42,91,.1)}
   .pista.show{display:block;animation:in .6s ease}
   @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -67,12 +68,12 @@
   /* Revelación */
   #reveal{background:var(--azul);color:var(--crema)}
   #reveal .kicker{color:#9fb7dd}
-  .pre{font-family:Fraunces,serif;font-weight:300;font-size:clamp(24px,7vw,34px);color:#dfe8f7;opacity:0;transition:opacity 1.2s ease .3s}
-  .big{font-family:Fraunces,serif;font-weight:600;font-size:clamp(64px,22vw,140px);letter-spacing:-.02em;line-height:1;margin-top:14px;
-    transform:scale(.85);opacity:0;transition:all 1.5s cubic-bezier(.2,.8,.2,1) 2.2s}
-  .dates{margin-top:22px;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(22px,6vw,30px);color:#dfe8f7;opacity:0;transition:opacity 1.2s ease 3.6s}
-  .tuyyo{margin-top:8px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--oro);opacity:0;transition:opacity 1.2s ease 4.3s}
-  .more{margin-top:44px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fb7dd;opacity:0;transition:opacity 1s ease 5.5s}
+  .pre{font-family:Fraunces,serif;font-weight:400;font-size:clamp(24px,7vw,34px);color:#dfe8f7;opacity:0;transition:opacity 1.2s ease .3s}
+  .big{font-family:Fraunces,serif;font-weight:600;font-size:clamp(64px,22vw,140px);letter-spacing:-.02em;line-height:1;margin-top:26px;
+    transform:scale(.7);opacity:0;transition:all 1.6s cubic-bezier(.2,.8,.2,1) 6.2s}
+  .dates{margin-top:22px;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(22px,6vw,30px);color:#dfe8f7;opacity:0;margin-top:34px;transition:opacity 1.2s ease 2.8s}
+  .tuyyo{margin-top:8px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--oro);opacity:0;margin-top:10px;font-size:14px;transition:opacity 1.2s ease 4.2s}
+  .more{margin-top:44px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fb7dd;opacity:0;transition:opacity 1s ease 8.6s}
   #reveal.on .pre,#reveal.on .dates,#reveal.on .tuyyo,#reveal.on .more{opacity:1}
   #reveal.on .big{opacity:1;transform:scale(1)}
 
@@ -80,13 +81,14 @@
   #final{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0}
   .wrap{max-width:560px;margin:0 auto;padding:56px 24px 80px}
   .hero{text-align:center}
-  .hero h2{font-family:Fraunces,serif;font-weight:300;font-size:44px;color:var(--azul);line-height:1}
-  .hero .sub{margin-top:10px;font-family:Fraunces,serif;font-style:italic;color:var(--azul-2);font-size:19px}
+  .hero.panel{padding:34px 20px}
+  .hero h2{font-family:Fraunces,serif;font-weight:500;font-size:44px;color:var(--azul);line-height:1}
+  .hero .sub{margin-top:10px;font-family:Fraunces,serif;font-style:italic;font-weight:500;color:var(--azul-2);font-size:19px}
   .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:36px 0 8px}
   .count div{background:#fff;border:1px solid #e3dccb;border-radius:14px;padding:14px 4px;text-align:center}
   .count b{display:block;font-family:Fraunces,serif;font-weight:600;font-size:30px;color:var(--azul);font-variant-numeric:tabular-nums}
   .count span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a8295}
-  .count-note{text-align:center;font-size:13px;color:#7a8295}
+  .count-note{display:table;margin:6px auto 0;padding:5px 14px;border-radius:99px;background:rgba(250,247,240,.96);text-align:center;font-size:13px;font-weight:600;color:var(--azul)}
   .card{background:#fff;border:1px solid #e3dccb;border-radius:18px;padding:24px;margin-top:28px}
   .card h3{font-family:Fraunces,serif;font-weight:600;font-size:20px;color:var(--azul);margin-bottom:14px}
   .pass{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -100,10 +102,13 @@
   ul.plan li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #f0eadc;font-size:15.5px;line-height:1.4}
   ul.plan li:last-child{border-bottom:0}
   ul.plan li i{font-style:normal;width:24px;flex:none;text-align:center}
-  .carta{font-family:Fraunces,serif;font-weight:300;font-size:19px;line-height:1.6}
+  .apto img{display:block;width:100%;border-radius:12px;margin-bottom:14px}
+  .apto p{font-size:15.5px;line-height:1.5;color:#1f2b45}
+  .apto a{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--azul-2)}
+  .carta{font-family:Fraunces,serif;font-weight:400;font-size:19px;line-height:1.6}
   .firma{margin-top:16px;font-family:Fraunces,serif;font-style:italic;color:var(--azul-2);font-size:20px}
-  .replay{display:block;margin:34px auto 0;background:none;color:var(--azul-2);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline}
-  .end{text-align:center;margin-top:30px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--azul-2)}
+  .replay{display:block;margin:34px auto 0;padding:10px 18px;border-radius:99px;background:rgba(250,247,240,.96);font-weight:600;color:var(--azul-2);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline}
+  .end{display:table;margin:24px auto 0;padding:6px 16px;border-radius:99px;background:rgba(250,247,240,.96);font-weight:600;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--azul-2)}
 
   .mute{position:fixed;right:16px;top:16px;z-index:10;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:17px;display:none}
 </style>
@@ -114,7 +119,7 @@
 
 <!-- NIVEL 1 -->
 <section class="stage on azulejo" id="lvl1">
-  <div class="box">
+  <div class="box panel">
     <div class="kicker">Nivel 1</div>
     <h1>Vaya, vaya…<br><em>¿qué haces aquí?</em></h1>
     <p class="lead">Esto no es un código cualquiera. Para seguir necesito una prueba.<br>¿La tienes ya, o necesitas una pista?</p>
@@ -147,10 +152,10 @@
 <!-- REVELACIÓN -->
 <section class="stage" id="reveal">
   <div class="box">
-    <div class="pre">Y ahora, un sitio nuevo…</div>
+    <div class="pre">¿Lo sabes ya… o todavía no?</div>
+    <div class="dates">Del 2 al 5 de febrero</div>
+    <div class="tuyyo">tú y yo nos vamos a…</div>
     <div class="big">Oporto</div>
-    <div class="dates">2 — 5 de febrero</div>
-    <div class="tuyyo">Tú y yo</div>
     <div class="more">Toca</div>
   </div>
 </section>
@@ -158,7 +163,7 @@
 <!-- FINAL -->
 <section class="stage azulejo" id="final">
   <div class="wrap">
-    <div class="hero">
+    <div class="hero panel">
       <div class="kicker">Nos vamos</div>
       <h2>Tú y yo<br>en Oporto</h2>
       <div class="sub">4 días, 3 noches, solo nosotros</div>
@@ -182,10 +187,16 @@
         <div style="text-align:right"><small>Pasajeros</small>Tú y yo</div>
       </div>
     </div>
+    <div class="card apto">
+      <h3>Nuestro estudio</h3>
+      <img src="apartamento.jpg" alt="El estudio" onerror="this.remove()">
+      <p>Villa Mouzinho, en pleno centro de Oporto. Un estudio a doble altura solo para nosotros: la base perfecta para perdernos por la ciudad.</p>
+      <a href="https://www.booking.com/hotel/pt/villa-mouzinho-apartments-amp-suites.html" target="_blank" rel="noopener">Ver el alojamiento →</a>
+    </div>
     <div class="card">
       <h3>Lo que nos espera</h3>
       <ul class="plan">
-        <li><i>🏠</i>Un apartamento en pleno centro, para nosotros</li>
+        <li><i>🏠</i>Un estudio a doble altura en pleno centro, para nosotros</li>
         <li><i>🌉</i>Cruzar el puente Dom Luís I andando</li>
         <li><i>🌅</i>Atardecer en la Ribeira, junto al río</li>
         <li><i>🥐</i>Pastéis de nata recién hechos (los que quieras)</li>
