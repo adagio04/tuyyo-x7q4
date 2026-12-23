@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Qué es esto?</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2a5b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--azul:#0b2a5b;--azul-2:#1d4f91;--crema:#f6f1e7;--tinta:#14203a;--oro:#c89b3c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:#000;-webkit-font-smoothing:antialiased;overflow:hidden}
+  button{font:inherit;cursor:pointer;border:0}
+
+  .azulejo{background-color:var(--crema);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%231d4f91' stroke-width='1.6' opacity='.22'%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M40 4 C52 20 52 28 40 40 C28 28 28 20 40 4Z M40 76 C52 60 52 52 40 40 C28 52 28 60 40 76Z M4 40 C20 28 28 28 40 40 C28 52 20 52 4 40Z M76 40 C60 28 52 28 40 40 C52 52 60 52 76 40Z'/%3E%3Cpath d='M0 0 L12 0 L0 12Z M80 0 L68 0 L80 12Z M0 80 L12 80 L0 68Z M80 80 L68 80 L80 68Z' fill='%231d4f91'/%3E%3C/g%3E%3C/svg%3E")}
+
+  .stage{position:fixed;inset:0;display:grid;place-items:center;padding:32px 24px;text-align:center;opacity:0;pointer-events:none;transition:opacity 1s ease}
+  .stage.on{opacity:1;pointer-events:auto}
+  .stage>.box{max-width:480px;width:100%}
+
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--azul-2);margin-bottom:16px}
+  h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(32px,8.5vw,50px);line-height:1.1;color:var(--azul)}
+  h1 em{font-style:italic}
+  .lead{margin-top:16px;font-size:16.5px;line-height:1.55;color:#3b4660}
+
+  .btns{display:flex;flex-direction:column;gap:12px;margin-top:34px}
+  .btn{padding:16px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--azul);color:var(--crema)}
+  .btn.ghost{background:transparent;color:var(--azul);border:1.5px solid var(--azul)}
+
+  .pista{margin-top:22px;padding:18px;border-radius:16px;background:#fff;border:1px dashed var(--azul-2);
+    font-family:Fraunces,serif;font-style:italic;font-size:18px;color:var(--azul);line-height:1.45;display:none}
+  .pista.show{display:block;animation:in .6s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Prueba aceptada */
+  #proof{background:var(--azul)}
+  #proof .kicker{color:#9fb7dd}
+  #proof h1{color:var(--crema)}
+  .polaroid{position:relative;margin:26px auto 0;width:min(70vw,300px);background:#fff;padding:10px 10px 38px;transform:rotate(-3deg);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .polaroid img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#ddd}
+  .stamp{position:absolute;right:-18px;bottom:16px;padding:8px 14px;border:3px solid #c0392b;color:#c0392b;font-weight:600;
+    letter-spacing:.14em;font-size:14px;text-transform:uppercase;transform:rotate(-14deg) scale(2.4);opacity:0;background:rgba(255,255,255,.85)}
+  #proof.on .stamp{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) 1.3s forwards}
+  @keyframes stamp{to{transform:rotate(-14deg) scale(1);opacity:1}}
+  #proof .lead{color:#c9d6ee;opacity:0;transition:opacity 1s ease 2.3s}
+  #proof.on .lead{opacity:1}
+
+  /* Carrusel */
+  #show{background:#000;padding:0;display:block}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+  .slide.on{opacity:1}
+  .slide .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45)}
+  .slide img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;transform:scale(1);transition:transform 4s ease-out}
+  .slide.on img{transform:scale(1.06)}
+  .cap{position:absolute;left:0;right:0;bottom:max(9vh,60px);padding:0 28px;text-align:center;pointer-events:none}
+  .cap span{display:inline-block;font-family:Fraunces,serif;font-weight:300;font-style:italic;color:#fff;font-size:clamp(24px,7vw,38px);
+    line-height:1.2;text-shadow:0 2px 20px rgba(0,0,0,.7);opacity:0;transform:translateY(12px);transition:all .9s ease}
+  .cap span.on{opacity:1;transform:none}
+  .bar{position:absolute;left:0;top:0;height:3px;background:var(--oro);width:0;transition:width .4s linear;z-index:3}
+
+  /* Revelación */
+  #reveal{background:var(--azul);color:var(--crema)}
+  #reveal .kicker{color:#9fb7dd}
+  .pre{font-family:Fraunces,serif;font-weight:300;font-size:clamp(24px,7vw,34px);color:#dfe8f7;opacity:0;transition:opacity 1.2s ease .3s}
+  .big{font-family:Fraunces,serif;font-weight:600;font-size:clamp(64px,22vw,140px);letter-spacing:-.02em;line-height:1;margin-top:14px;
+    transform:scale(.85);opacity:0;transition:all 1.5s cubic-bezier(.2,.8,.2,1) 2.2s}
+  .dates{margin-top:22px;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(22px,6vw,30px);color:#dfe8f7;opacity:0;transition:opacity 1.2s ease 3.6s}
+  .tuyyo{margin-top:8px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--oro);opacity:0;transition:opacity 1.2s ease 4.3s}
+  .more{margin-top:44px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fb7dd;opacity:0;transition:opacity 1s ease 5.5s}
+  #reveal.on .pre,#reveal.on .dates,#reveal.on .tuyyo,#reveal.on .more{opacity:1}
+  #reveal.on .big{opacity:1;transform:scale(1)}
+
+  /* Final */
+  #final{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0}
+  .wrap{max-width:560px;margin:0 auto;padding:56px 24px 80px}
+  .hero{text-align:center}
+  .hero h2{font-family:Fraunces,serif;font-weight:300;font-size:44px;color:var(--azul);line-height:1}
+  .hero .sub{margin-top:10px;font-family:Fraunces,serif;font-style:italic;color:var(--azul-2);font-size:19px}
+  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:36px 0 8px}
+  .count div{background:#fff;border:1px solid #e3dccb;border-radius:14px;padding:14px 4px;text-align:center}
+  .count b{display:block;font-family:Fraunces,serif;font-weight:600;font-size:30px;color:var(--azul);font-variant-numeric:tabular-nums}
+  .count span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a8295}
+  .count-note{text-align:center;font-size:13px;color:#7a8295}
+  .card{background:#fff;border:1px solid #e3dccb;border-radius:18px;padding:24px;margin-top:28px}
+  .card h3{font-family:Fraunces,serif;font-weight:600;font-size:20px;color:var(--azul);margin-bottom:14px}
+  .pass{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .pass .code{font-family:Fraunces,serif;font-weight:600;font-size:38px;color:var(--azul);line-height:1}
+  .pass .city{font-size:12px;color:#7a8295;margin-top:4px}
+  .pass .plane{flex:1;border-top:2px dashed #c9d3e6;position:relative}
+  .pass .plane:after{content:"✈";position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:#fff;padding:0 6px;color:var(--azul-2);font-size:18px}
+  .pass-row{display:flex;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid #eee7d8;font-size:14px}
+  .pass-row small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a90a0;margin-bottom:3px}
+  ul.plan{list-style:none}
+  ul.plan li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #f0eadc;font-size:15.5px;line-height:1.4}
+  ul.plan li:last-child{border-bottom:0}
+  ul.plan li i{font-style:normal;width:24px;flex:none;text-align:center}
+  .carta{font-family:Fraunces,serif;font-weight:300;font-size:19px;line-height:1.6}
+  .firma{margin-top:16px;font-family:Fraunces,serif;font-style:italic;color:var(--azul-2);font-size:20px}
+  .replay{display:block;margin:34px auto 0;background:none;color:var(--azul-2);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline}
+  .end{text-align:center;margin-top:30px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--azul-2)}
+
+  .mute{position:fixed;right:16px;top:16px;z-index:10;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:17px;display:none}
+</style>
+</head>
+<body>
+
+<button class="mute" id="mute" aria-label="Sonido">🔊</button>
+
+<!-- NIVEL 1 -->
+<section class="stage on azulejo" id="lvl1">
+  <div class="box">
+    <div class="kicker">Nivel 1</div>
+    <h1>Vaya, vaya…<br><em>¿qué haces aquí?</em></h1>
+    <p class="lead">Esto no es un código cualquiera. Para seguir necesito una prueba.<br>¿La tienes ya, o necesitas una pista?</p>
+    <div class="btns">
+      <button class="btn primary" id="btnProof">Tengo la prueba</button>
+      <button class="btn ghost" id="btnHint">Necesito una pista</button>
+    </div>
+    <div class="pista" id="pista"></div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+</section>
+
+<!-- PRUEBA ACEPTADA -->
+<section class="stage" id="proof">
+  <div class="box">
+    <div class="kicker">Nivel 2 desbloqueado</div>
+    <h1>Lo has conseguido.</h1>
+    <div class="polaroid"><img id="proofImg" alt=""><div class="stamp">Aceptada</div></div>
+    <p class="lead">Ahora mira bien.<br>Y sube el volumen.</p>
+  </div>
+</section>
+
+<!-- CARRUSEL -->
+<section class="stage" id="show">
+  <div class="bar" id="bar"></div>
+  <div id="slides"></div>
+  <div class="cap"><span id="cap"></span></div>
+</section>
+
+<!-- REVELACIÓN -->
+<section class="stage" id="reveal">
+  <div class="box">
+    <div class="pre">Y ahora, un sitio nuevo…</div>
+    <div class="big">Oporto</div>
+    <div class="dates">2 — 5 de febrero</div>
+    <div class="tuyyo">Tú y yo</div>
+    <div class="more">Toca</div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="stage azulejo" id="final">
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">Nos vamos</div>
+      <h2>Tú y yo<br>en Oporto</h2>
+      <div class="sub">4 días, 3 noches, solo nosotros</div>
+    </div>
+    <div class="count" id="count">
+      <div><b id="cd">–</b><span>días</span></div>
+      <div><b id="ch">–</b><span>horas</span></div>
+      <div><b id="cm">–</b><span>min</span></div>
+      <div><b id="cs">–</b><span>seg</span></div>
+    </div>
+    <div class="count-note" id="cnote">para despegar</div>
+    <div class="card">
+      <div class="pass">
+        <div><div class="code">SVQ</div><div class="city">Sevilla</div></div>
+        <div class="plane"></div>
+        <div style="text-align:right"><div class="code">OPO</div><div class="city">Oporto</div></div>
+      </div>
+      <div class="pass-row">
+        <div><small>Ida</small>2 feb 2027</div>
+        <div><small>Vuelta</small>5 feb 2027</div>
+        <div style="text-align:right"><small>Pasajeros</small>Tú y yo</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Lo que nos espera</h3>
+      <ul class="plan">
+        <li><i>🏠</i>Un apartamento en pleno centro, para nosotros</li>
+        <li><i>🌉</i>Cruzar el puente Dom Luís I andando</li>
+        <li><i>🌅</i>Atardecer en la Ribeira, junto al río</li>
+        <li><i>🥐</i>Pastéis de nata recién hechos (los que quieras)</li>
+        <li><i>🚋</i>Perdernos en tranvía por calles que no conocemos</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Para ti</h3>
+      <!-- EDITA: tu mensaje -->
+      <p class="carta">Desde aquel día en el gimnasio no he dejado de querer pasar más tiempo contigo. Hemos hecho muchas cosas juntos y quiero que esta sea una más de muchas. Feliz Navidad.</p>
+      <div class="firma">— Adam</div>
+    </div>
+    <button class="replay" id="replay">Volver a ver las fotos</button>
+    <div class="end">Feliz Navidad · 2026</div>
+  </div>
+</section>
+
+<audio id="song" src="cancion.mp3" preload="auto" loop></audio>
+
+<script>
+/* ===== EDITA: textos que aparecen sobre las fotos (número de foto: frase) ===== */
+var CAPS = {
+  1:  "Octubre de 2025. Aquí empezó todo.",
+  3:  "Tú y yo…",
+  6:  "…en la nieve,",
+  8:  "…en la playa,",
+  9:  "…de punta en blanco,",
+  13: "…con el verano por delante,",
+  19: "…animando a España,",
+  21: "…descubriendo sitios nuevos,",
+  27: "…en cualquier espejo,",
+  34: "…en todas partes.",
+  37: "Un año lleno de primeras veces.",
+  40: "Y todavía nos falta una…"
+};
+var TOTAL = 40;          // número de fotos en /fotos (01.jpg … 40.jpg)
+var PER_SLIDE = 2600;    // ms por foto
+var PISTAS = [
+  "La caja que tienes en las manos guarda más de lo que parece.",
+  "Hay piezas. Muchas. Y todas encajan en una sola imagen.",
+  "Monta el puzzle completo y hazle una foto. Esa es la prueba."
+];
+/* ============================================================================ */
+
+function $(id){return document.getElementById(id)}
+function go(from,to){$(from).classList.remove('on');$(to).classList.add('on')}
+var song=$('song'), mute=$('mute');
+
+// Pistas progresivas
+var p=0;
+$('btnHint').onclick=function(){
+  var el=$('pista');el.textContent=PISTAS[Math.min(p,PISTAS.length-1)];
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  p++; if(p>=PISTAS.length) this.textContent="Ya no hay más pistas 😉";
+};
+
+// Subir prueba
+$('btnProof').onclick=function(){
+  // arrancar música dentro del gesto del usuario (requisito de iOS)
+  try{song.volume=0;var pr=song.play();if(pr&&pr.then)pr.then(function(){song.pause();song.currentTime=0}).catch(function(){})}catch(e){}
+  $('file').click();
+};
+$('file').onchange=function(e){
+  var f=e.target.files&&e.target.files[0]; if(!f) return;
+  $('proofImg').src=URL.createObjectURL(f);
+  preload();
+  go('lvl1','proof');
+  startMusic();
+  setTimeout(startShow,6000);
+};
+
+function startMusic(){
+  try{
+    song.currentTime=0;song.volume=0;
+    var pr=song.play();
+    if(pr&&pr.then)pr.then(function(){mute.style.display='block';fade(0.9,3000)}).catch(function(){});
+  }catch(e){}
+}
+function fade(to,ms){var from=song.volume,t0=performance.now();
+  (function s(t){var k=Math.min(1,(t-t0)/ms);song.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(s)})(t0)}
+mute.onclick=function(){song.muted=!song.muted;mute.textContent=song.muted?'🔇':'🔊'};
+
+// Carrusel
+var imgs=[];
+function src(i){return 'fotos/'+(i<10?'0':'')+i+'.jpg'}
+function preload(){if(imgs.length)return;for(var i=1;i<=TOTAL;i++){var im=new Image();im.src=src(i);imgs.push(im)}}
+function buildSlides(){
+  var box=$('slides');box.innerHTML='';
+  for(var i=1;i<=TOTAL;i++){
+    var d=document.createElement('div');d.className='slide';
+    d.innerHTML='<div class="bg" style="background-image:url('+src(i)+')"></div><img src="'+src(i)+'" alt="">';
+    box.appendChild(d);
+  }
+}
+function startShow(){
+  buildSlides();go('proof','show');
+  var slides=document.querySelectorAll('.slide'),i=0,cap=$('cap');
+  function step(){
+    if(i>0)slides[i-1].classList.remove('on');
+    if(i>=TOTAL){ setTimeout(function(){go('show','reveal')},400); return; }
+    slides[i].classList.add('on');
+    $('bar').style.width=((i+1)/TOTAL*100)+'%';
+    var c=CAPS[i+1];
+    if(c){cap.classList.remove('on');setTimeout(function(){cap.textContent=c;cap.classList.add('on')},250)}
+    if(!c && !CAPS[i]) cap.classList.remove('on');
+    i++; setTimeout(step,PER_SLIDE);
+  }
+  step();
+}
+
+$('reveal').onclick=function(){go('reveal','final')};
+$('replay').onclick=function(){$('final').scrollTop=0;$('cap').classList.remove('on');$('final').classList.remove('on');$('proof').classList.add('on');setTimeout(startShow,600)};
+
+// Cuenta atrás (hora de Madrid). EDITA la hora si sabes la del vuelo.
+var target=new Date('2027-02-02T00:00:00+01:00').getTime();
+function pad(n){return n<10?'0'+n:n}
+function tick(){
+  var d=target-Date.now();
+  if(d<=0){$('count').style.display='none';$('cnote').textContent='Ya estamos en Oporto 💙';return}
+  $('cd').textContent=Math.floor(d/864e5);$('ch').textContent=pad(Math.floor(d/36e5)%24);
+  $('cm').textContent=pad(Math.floor(d/6e4)%60);$('cs').textContent=pad(Math.floor(d/1e3)%60);
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
