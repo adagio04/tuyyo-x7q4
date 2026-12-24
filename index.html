@@ -70,12 +70,24 @@
   #reveal .kicker{color:#9fb7dd}
   .pre{font-family:Fraunces,serif;font-weight:400;font-size:clamp(24px,7vw,34px);color:#dfe8f7;opacity:0;transition:opacity 1.2s ease .3s}
   .big{font-family:Fraunces,serif;font-weight:600;font-size:clamp(64px,22vw,140px);letter-spacing:-.02em;line-height:1;margin-top:26px;
-    transform:scale(.7);opacity:0;transition:all 1.6s cubic-bezier(.2,.8,.2,1) 6.2s}
+    transform:scale(.7);opacity:0;transition:all 1.8s cubic-bezier(.2,.8,.2,1) 8.6s}
   .dates{margin-top:22px;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(22px,6vw,30px);color:#dfe8f7;opacity:0;margin-top:34px;transition:opacity 1.2s ease 2.8s}
   .tuyyo{margin-top:8px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--oro);opacity:0;margin-top:10px;font-size:14px;transition:opacity 1.2s ease 4.2s}
-  .more{margin-top:44px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fb7dd;opacity:0;transition:opacity 1s ease 8.6s}
+  .more{margin-top:44px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fb7dd;opacity:0;transition:opacity 1s ease 11s}
   #reveal.on .pre,#reveal.on .dates,#reveal.on .tuyyo,#reveal.on .more{opacity:1}
   #reveal.on .big{opacity:1;transform:scale(1)}
+
+  #reveal{overflow:hidden}
+  .rbg{position:absolute;inset:0;background:url(puente.jpg) center/cover no-repeat;opacity:0;transform:scale(1.15);
+    transition:opacity 2.2s ease 6s,transform 10s ease-out 6s}
+  .rbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,42,91,.25),rgba(11,42,91,.15) 40%,rgba(11,42,91,.6))}
+  #reveal.on .rbg{opacity:1;transform:scale(1)}
+  .rbox{position:relative;min-height:60vh}
+  .lines{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+  #reveal.on .lines{animation:linesOut 1.2s ease 5.4s forwards}
+  @keyframes linesOut{to{opacity:0;transform:translateY(-60%)}}
+  .rbox .big{position:absolute;left:0;right:0;top:50%;margin:0;translate:0 -50%;text-shadow:0 6px 40px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
+  .rbox .more{position:absolute;left:0;right:0;bottom:0;margin:0;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 
   /* Final */
   #final{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0}
@@ -151,10 +163,13 @@
 
 <!-- REVELACIÓN -->
 <section class="stage" id="reveal">
-  <div class="box">
-    <div class="pre">¿Lo sabes ya… o todavía no?</div>
-    <div class="dates">Del 2 al 5 de febrero</div>
-    <div class="tuyyo">tú y yo nos vamos a…</div>
+  <div class="rbg"></div>
+  <div class="box rbox">
+    <div class="lines">
+      <div class="pre">¿Lo sabes ya… o todavía no?</div>
+      <div class="dates">Del 2 al 5 de febrero</div>
+      <div class="tuyyo">tú y yo nos vamos a…</div>
+    </div>
     <div class="big">Oporto</div>
     <div class="more">Toca</div>
   </div>
@@ -276,7 +291,7 @@ function startMusic(){
   }catch(e){}
 }
 function fade(to,ms){var from=song.volume,t0=performance.now();
-  (function s(t){var k=Math.min(1,(t-t0)/ms);song.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(s)})(t0)}
+  (function s(t){var k=Math.min(1,(t-t0)/ms);song.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(s)})(t0)}
 mute.onclick=function(){song.muted=!song.muted;mute.textContent=song.muted?'🔇':'🔊'};
 
 // Carrusel
